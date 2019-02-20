@@ -35,25 +35,25 @@
 8.html-webpack-plugin可以index.html为你创建，而open-browser-webpack-plugin可以在Webpack加载时打开一个新的浏览器选项卡。
 
 9.对于大型Web应用程序，将所有代码放入单个文件中效率不高。Webpack允许您将大型JS文件拆分为多个块。特别是，如果在某些情况下仅需要某些代码块，则可以按需加载这些块。
-     // main.js
-      require.ensure(['./a'], function (require) {
+        // main.js
+        require.ensure(['./a'], function (require) {
           var content = require('./a');
           document.open();
           document.write('<h1>' + content + '</h1>');
           document.close();
-      });
-
-      也可以使用bundle-loader进行代码分割
+        });
+        也可以使用bundle-loader进行代码分割
 
 10.当多个脚本具有公共块时，您可以使用CommonsChunkPlugin将公共部分提取到单独的文件中，这对于浏览器缓存和节省带宽非常有用
 
 11.可以使用CommonsChunkPlugin将脚本中的供应商库提取到单独的文件中。
-   plugins: [
-    new webpack.ProvidePlugin({
-      $: 'jquery',
-      jQuery: 'jquery'
-    })
-  ]
+
+      plugins: [
+        new webpack.ProvidePlugin({
+          $: 'jquery',
+          jQuery: 'jquery'
+       })
+      ]
 
 
 
